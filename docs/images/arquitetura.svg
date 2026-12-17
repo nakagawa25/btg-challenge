@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title { font-size: 15px; font-weight: 700; fill: #0B2545; }
+      .label { font-size: 13px; font-weight: 600; fill: #0B2545; }
+      .sub { font-size: 11px; fill: #475569; }
+      .white { fill: #ffffff; }
+      .line { stroke: #475569; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke-dasharray: 5 4; }
+      .note { font-size: 10.5px; fill: #64748B; font-style: italic; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="640" fill="#F8FAFC"/>
+
+  <!-- Clients -->
+  <rect x="30" y="250" width="160" height="80" rx="10" fill="#ffffff" stroke="#94A3B8"/>
+  <text x="110" y="284" text-anchor="middle" class="label">Clientes e áreas</text>
+  <text x="110" y="302" text-anchor="middle" class="sub">do banco (HTTP/JSON)</text>
+
+  <!-- API container -->
+  <rect x="225" y="30" width="440" height="580" rx="14" fill="#EEF2FF" stroke="#0B2545" stroke-width="1.5"/>
+  <text x="445" y="58" text-anchor="middle" class="title">KRT.Onboarding API · .NET 8</text>
+  <text x="445" y="76" text-anchor="middle" class="sub">Monolito · Clean Architecture · ECS Fargate</text>
+
+  <rect x="255" y="95" width="380" height="68" rx="8" fill="#0B2545"/>
+  <text x="445" y="124" text-anchor="middle" class="label white">Web</text>
+  <text x="445" y="143" text-anchor="middle" class="sub white">Controllers MVC · Middleware de exceções · Rate limiting</text>
+
+  <rect x="255" y="185" width="380" height="68" rx="8" fill="#13315C"/>
+  <text x="445" y="214" text-anchor="middle" class="label white">Service</text>
+  <text x="445" y="233" text-anchor="middle" class="sub white">Regras de negócio · Validação de CPF · Cache-aside</text>
+
+  <rect x="255" y="275" width="380" height="68" rx="8" fill="#134074"/>
+  <text x="445" y="304" text-anchor="middle" class="label white">Domain</text>
+  <text x="445" y="323" text-anchor="middle" class="sub white">Account · Eventos · Result Pattern · Contratos</text>
+
+  <rect x="255" y="365" width="380" height="68" rx="8" fill="#1D5C8F"/>
+  <text x="445" y="394" text-anchor="middle" class="label white">Infrastructure</text>
+  <text x="445" y="413" text-anchor="middle" class="sub white">EF Core · Repositories · Unit of Work · Outbox · Redis · SNS</text>
+
+  <rect x="255" y="485" width="380" height="88" rx="8" fill="#13A89E"/>
+  <text x="445" y="516" text-anchor="middle" class="label white">Outbox Publisher</text>
+  <text x="445" y="535" text-anchor="middle" class="sub white">BackgroundService · lê pendentes a cada 5s</text>
+  <text x="445" y="553" text-anchor="middle" class="sub white">Retry 5x a cada 15 min · Dead letter</text>
+
+  <path class="line" d="M190,290 L253,130"/>
+  <path class="line" d="M445,163 L445,183"/>
+  <path class="line" d="M445,253 L445,273"/>
+  <path class="line dashed" d="M445,365 L445,345"/>
+  <text x="455" y="359" class="note">implementa contratos</text>
+
+  <!-- Data stores -->
+  <rect x="725" y="95" width="200" height="76" rx="10" fill="#ffffff" stroke="#FF9900" stroke-width="2"/>
+  <text x="825" y="125" text-anchor="middle" class="label">RDS PostgreSQL</text>
+  <text x="825" y="144" text-anchor="middle" class="sub">Accounts + OutboxMessages</text>
+  <text x="825" y="160" text-anchor="middle" class="sub">mesma transação</text>
+
+  <rect x="725" y="205" width="200" height="76" rx="10" fill="#ffffff" stroke="#FF9900" stroke-width="2"/>
+  <text x="825" y="235" text-anchor="middle" class="label">ElastiCache Redis</text>
+  <text x="825" y="254" text-anchor="middle" class="sub">TTL até o fim do dia</text>
+  <text x="825" y="270" text-anchor="middle" class="sub">invalidado no PUT/DELETE</text>
+
+  <path class="line" d="M635,385 L723,150"/>
+  <path class="line" d="M635,400 L723,255"/>
+  <path class="line" d="M635,505 C690,470 700,200 723,165"/>
+  <text x="708" y="420" class="note">lê pendentes</text>
+
+  <!-- Messaging -->
+  <rect x="725" y="485" width="200" height="88" rx="10" fill="#ffffff" stroke="#FF9900" stroke-width="2"/>
+  <text x="825" y="517" text-anchor="middle" class="label">Amazon SNS</text>
+  <text x="825" y="536" text-anchor="middle" class="sub">tópico krt-account-events</text>
+  <text x="825" y="553" text-anchor="middle" class="sub">Created · Updated · Deleted</text>
+
+  <path class="line" d="M635,529 L723,529"/>
+
+  <rect x="965" y="395" width="210" height="88" rx="10" fill="#ffffff" stroke="#FF9900" stroke-width="2"/>
+  <text x="1070" y="424" text-anchor="middle" class="label">SQS · Prevenção a Fraude</text>
+  <text x="1070" y="443" text-anchor="middle" class="sub">retry 15 min · 5 tentativas</text>
+  <text x="1070" y="460" text-anchor="middle" class="sub">+ DLQ</text>
+
+  <rect x="965" y="515" width="210" height="88" rx="10" fill="#ffffff" stroke="#FF9900" stroke-width="2"/>
+  <text x="1070" y="544" text-anchor="middle" class="label">SQS · Cartões</text>
+  <text x="1070" y="563" text-anchor="middle" class="sub">retry 15 min · 5 tentativas</text>
+  <text x="1070" y="580" text-anchor="middle" class="sub">+ DLQ</text>
+
+  <path class="line" d="M925,515 L963,445"/>
+  <path class="line" d="M925,545 L963,555"/>
+
+  <text x="1070" y="380" text-anchor="middle" class="note">novas áreas: só assinar o tópico</text>
+
+  <!-- Legend -->
+  <rect x="725" y="320" width="14" height="14" rx="3" fill="#ffffff" stroke="#FF9900" stroke-width="2"/>
+  <text x="746" y="332" class="sub">Serviço AWS (LocalStack/Docker no ambiente local)</text>
+</svg>
