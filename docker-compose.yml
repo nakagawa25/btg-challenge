@@ -1,0 +1,62 @@
+# Local environment that mirrors the AWS services:
+#   PostgreSQL -> Amazon RDS for PostgreSQL
+#   Redis      -> Amazon ElastiCache for Redis
+#   LocalStack -> Amazon SNS + Amazon SQS
+services:
+  api:
+    build:
+      context: .
+      dockerfile: src/KRT.Onboarding.Web/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Onboarding: Host=postgres;Port=5432;Database=krt_onboarding;Username=krt;Password=krt_local_password
+      ConnectionStrings__Redis: redis:6379
+      AWS__ServiceURL: http://localstack:4566
+      AWS__AuthenticationRegion: sa-east-1
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      localstack:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    ports:
+      - "5433:5432" # 5433 on the host avoids clashing with a local PostgreSQL
+    environment:
+      POSTGRES_DB: krt_onboarding
+      POSTGRES_USER: krt
+      POSTGRES_PASSWORD: krt_local_password
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U krt -d krt_onboarding"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+  localstack:
+    image: localstack/localstack:3.8
+    ports:
+      - "4566:4566"
+    environment:
+      SERVICES: sns,sqs
+      AWS_DEFAULT_REGION: sa-east-1
+    volumes:
+      - ./infra/localstack/init-aws.sh:/etc/localstack/init/ready.d/init-aws.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "awslocal sns list-topics --region sa-east-1 | grep -q krt-account-events"]
+      interval: 5s
+      retries: 20
